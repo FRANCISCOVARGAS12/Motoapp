@@ -1,0 +1,1085 @@
+\documentclass[12pt,a4paper]{article}
+
+% ─── Paquetes esenciales ───────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{tcolorbox}
+\usepackage{float}
+\usepackage{parskip}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{mdframed}
+
+% ─── Geometría ────────────────────────────────────────────────────────────
+\geometry{
+  a4paper,
+  top=2.5cm,
+  bottom=2.5cm,
+  left=3cm,
+  right=2.5cm
+}
+
+% ─── Encabezado y pie de página ───────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\small Principios de Diseño de Software}
+\lhead{\small Francisco Vargas Ramos}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ─── Colores personalizados ───────────────────────────────────────────────
+\definecolor{naranja}{RGB}{255,110,0}
+\definecolor{codigofondo}{RGB}{245,245,245}
+\definecolor{comentario}{RGB}{0,128,0}
+\definecolor{cadena}{RGB}{163,21,21}
+\definecolor{clave}{RGB}{0,0,200}
+\definecolor{grisoscuro}{RGB}{60,60,60}
+\definecolor{azulmarco}{RGB}{30,80,160}
+
+% ─── Estilo de bloques de código ─────────────────────────────────────────
+\lstdefinestyle{java}{
+  language=Java,
+  backgroundcolor=\color{codigofondo},
+  commentstyle=\color{comentario}\itshape,
+  keywordstyle=\color{clave}\bfseries,
+  stringstyle=\color{cadena},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  captionpos=b,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  showstringspaces=false,
+  tabsize=4,
+  frame=single,
+  rulecolor=\color{gray!40},
+  xleftmargin=12pt,
+  xrightmargin=4pt,
+  aboveskip=8pt,
+  belowskip=8pt
+}
+\lstdefinestyle{dart}{
+  language=Java,
+  morekeywords={class,factory,static,final,async,await,Future,List,String,
+                bool,void,int,var,return,true,false,null,required,const},
+  backgroundcolor=\color{codigofondo},
+  commentstyle=\color{comentario}\itshape,
+  keywordstyle=\color{clave}\bfseries,
+  stringstyle=\color{cadena},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  captionpos=b,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=8pt,
+  showstringspaces=false,
+  tabsize=2,
+  frame=single,
+  rulecolor=\color{gray!40},
+  xleftmargin=12pt,
+  xrightmargin=4pt,
+  aboveskip=8pt,
+  belowskip=8pt
+}
+\lstdefinestyle{propiedades}{
+  backgroundcolor=\color{codigofondo},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{gray!40},
+  xleftmargin=12pt,
+  numbers=none,
+  aboveskip=8pt,
+  belowskip=8pt
+}
+
+% ─── Caja de "nota personal" ──────────────────────────────────────────────
+\newmdenv[
+  linecolor=naranja,
+  linewidth=2pt,
+  leftmargin=0pt,
+  rightmargin=0pt,
+  innerleftmargin=10pt,
+  innerrightmargin=10pt,
+  innertopmargin=8pt,
+  innerbottommargin=8pt,
+  backgroundcolor=orange!6
+]{notapersonal}
+
+% ─── Títulos de sección ───────────────────────────────────────────────────
+\titleformat{\section}
+  {\Large\bfseries\color{azulmarco}}
+  {\thesection.}{0.6em}{}[\titlerule]
+\titleformat{\subsection}
+  {\large\bfseries\color{grisoscuro}}
+  {\thesubsection.}{0.5em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries}
+  {\thesubsubsection.}{0.4em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% ══════════════════════════════════════════════════════════════════════════
+\begin{document}
+% ══════════════════════════════════════════════════════════════════════════
+
+% ─── PORTADA ──────────────────────────────────────────────────────────────
+\begin{titlepage}
+  \centering
+  % Logo UV — reemplaza el archivo si lo tienes
+  % \includegraphics[width=0.32\textwidth]{logo_uv.png}\\[0.8cm]
+  \vspace*{1.5cm}
+
+  {\LARGE\bfseries Universidad Veracruzana}\\[0.3cm]
+  {\large Facultad de Negocios y Tecnologías}\\[0.1cm]
+  {\large Licenciatura en Ingeniería de Software}\\[2cm]
+
+  {\large Experiencia educativa:}\\[0.2cm]
+  {\LARGE\bfseries Principios de Diseño de Software}\\[2.2cm]
+
+  {\large Alumno:}\\[0.2cm]
+  {\LARGE\bfseries Francisco Vargas Ramos}\\[1.5cm]
+
+  \begin{tcolorbox}[
+      colback=naranja!10,
+      colframe=naranja,
+      width=0.78\textwidth,
+      arc=6pt,
+      boxrule=1.5pt,
+      halign=center
+    ]
+    {\LARGE\bfseries Documentación del Proyecto}\\[0.4cm]
+    {\Large Moto Club App}
+  \end{tcolorbox}
+
+  \vfill
+  {\bfseries Docente:}~Adolfo Centeno Téllez\\[0.3cm]
+  {\bfseries Periodo:}~Febrero – Julio 2026\\[0.5cm]
+  Orizaba, Veracruz \hfill Mayo de 2026
+\end{titlepage}
+
+% ─── TABLA DE CONTENIDOS ─────────────────────────────────────────────────
+\newpage
+\tableofcontents
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════
+\section{Introducción}
+% ══════════════════════════════════════════════════════════════════════════
+
+Moto Club App es un proyecto de software multiplataforma orientado a la comunidad motociclista,
+que permite a los usuarios compartir información sobre sus vehículos, interactuar con publicaciones
+de otros miembros mediante reacciones y comentarios, y gestionar su propia cuenta de manera segura.
+
+El proyecto nació como una respuesta a la necesidad de contar con un espacio digital enfocado
+exclusivamente en el mundo del motociclismo, donde cualquier persona puede registrar la información
+técnica de su moto —marca, modelo, año, velocidad máxima e imagen— y compartirla con la comunidad.
+
+Desde la perspectiva técnica, el desarrollo de Moto Club App está diseñado con enfoque experimental
+y educativo, priorizando la implementación de \textbf{patrones de diseño creacionales y estructurales}
+para garantizar un código legible, mantenible y testeable. La elección de cada patrón responde a una
+necesidad real del sistema, no a una imposición académica.
+
+La arquitectura del proyecto está dividida en tres capas con responsabilidades bien delimitadas,
+siguiendo el principio de \textbf{Separación de Responsabilidades (Separation of Concerns)}, lo
+que garantiza que cada componente del sistema tenga una única razón para cambiar.
+
+% ══════════════════════════════════════════════════════════════════════════
+\section{Estructura del Proyecto}
+% ══════════════════════════════════════════════════════════════════════════
+
+Como se describió en la introducción, la arquitectura del proyecto está dividida en tres capas,
+cada una con su propia tecnología y responsabilidad.
+
+\subsection{Capa de Aplicación Móvil y Web}
+
+En esta capa se encuentra el proyecto desarrollado con \textbf{Flutter}, que representa la
+interfaz de usuario final. Se eligió Flutter porque permite compilar el mismo código base tanto
+para la Web como para un APK de Android, reduciendo drásticamente el tiempo de desarrollo sin
+sacrificar la calidad visual.
+
+Es también en esta capa donde se aplicó la mayor concentración de patrones de diseño creacionales
+y estructurales, con el objetivo de mantener la lógica de negocio separada de la presentación
+y garantizar código reutilizable.
+
+\subsection{Capa de Lógica de Negocio}
+
+La capa de lógica de negocio alberga la \textbf{API REST} del sistema, desarrollada con Spring Boot.
+Esta capa actúa como intermediaria entre la aplicación móvil y la base de datos. Aquí se definen
+y validan las reglas del negocio, por ejemplo:
+
+\begin{itemize}
+  \item Un usuario solo puede eliminar sus propias publicaciones.
+  \item Un usuario no puede reaccionar más de una vez a la misma publicación.
+  \item Los comentarios permanecen aunque el autor cierre sesión.
+\end{itemize}
+
+Se eligió Spring Boot por su madurez en el ecosistema Java, su amplia comunidad y su naturaleza
+orientada a la creación rápida de servicios REST con anotaciones declarativas.
+
+\subsection{Capa de Persistencia de Datos}
+
+La capa de persistencia utiliza \textbf{PostgreSQL} como motor de base de datos relacional,
+desplegado en la nube a través de \textbf{Aiven}. La elección de un proveedor en la nube
+permite que tanto el APK como la versión Web consulten la misma base de datos sin importar
+desde dónde se ejecute el cliente.
+
+El acceso a los datos se realiza únicamente a través de la API, lo que protege la integridad
+de la información y garantiza que las reglas de negocio siempre se apliquen antes de que
+cualquier dato sea leído o escrito.
+
+% ══════════════════════════════════════════════════════════════════════════
+\section{Tecnologías Utilizadas}
+% ══════════════════════════════════════════════════════════════════════════
+
+\begin{table}[H]
+  \centering
+  \caption{Stack tecnológico del proyecto}
+  \begin{tabular}{>{\bfseries}p{4cm} p{9.5cm}}
+    \toprule
+    Tecnología & Uso en el proyecto \\
+    \midrule
+    Flutter (Dart)    & Interfaz de usuario: versión web y APK Android \\
+    Spring Boot 4     & Framework backend, exposición de la API REST \\
+    PostgreSQL 16     & Base de datos relacional en producción (Aiven Cloud) \\
+    Hibernate / JPA   & Mapeo objeto-relacional de las entidades del dominio \\
+    Docker            & Contenedorización del backend y del sitio web \\
+    Docker Hub        & Registro de imágenes (\texttt{panchitodevv/api-motos}) \\
+    Render            & Plataforma de despliegue en la nube \\
+    Maven             & Gestión de dependencias y construcción del JAR \\
+    GitHub            & Control de versiones del código fuente \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ══════════════════════════════════════════════════════════════════════════
+\section{Patrones de Diseño}
+% ══════════════════════════════════════════════════════════════════════════
+
+Un \textbf{patrón de diseño} es una solución reutilizable y estandarizada para resolver
+problemas recurrentes en el desarrollo de software. No es un fragmento de código que se copia,
+sino una \emph{guía} que el desarrollador adapta a su contexto para obtener un diseño más
+limpio, desacoplado y fácil de mantener.
+
+En Moto Club App se implementaron seis patrones de diseño: cuatro pertenecientes a las
+categorías creacional y estructural del catálogo GoF, más los patrones arquitecturales
+MVC y Repository que estructuran todo el sistema.
+
+\begin{table}[H]
+  \centering
+  \caption{Resumen de patrones implementados}
+  \begin{tabular}{>{\bfseries}p{3cm} p{3.2cm} p{7cm}}
+    \toprule
+    Patrón & Categoría & Archivo principal \\
+    \midrule
+    Singleton   & Creacional    & \texttt{lib/services/moto\_service.dart} \\
+    Builder     & Creacional    & \texttt{model/Moto.java} \\
+    Facade      & Estructural   & \texttt{controller/MotoController.java} \\
+    Proxy       & Estructural   & \texttt{security/JwtAuthFilter.java} \\
+    Repository  & Arquitectural & \texttt{repository/*.java} \\
+    MVC         & Arquitectural & Todo el proyecto \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════
+\section{Patrones Creacionales}
+% ══════════════════════════════════════════════════════════════════════════
+
+Los patrones creacionales se centran en el \textbf{mecanismo de creación de objetos}. Su
+objetivo es desacoplar el sistema de cómo se crean e inicializan sus objetos, mejorando la
+flexibilidad y la reusabilidad del código.
+
+% ─────────────────────────────────────────────────────────────────────────
+\subsection{Patrón Singleton}
+% ─────────────────────────────────────────────────────────────────────────
+
+\subsubsection{Definición del patrón Singleton}
+
+El patrón Singleton garantiza que una clase tenga \textbf{una única instancia global} en todo
+el sistema y proporciona un punto de acceso centralizado a esa instancia. Cuando cualquier
+parte del código solicita crear un objeto de esa clase, el patrón devuelve siempre la misma
+copia en lugar de crear una nueva.
+
+\subsubsection{¿Por qué se usó en este proyecto?}
+
+\begin{notapersonal}
+\textbf{}
+
+Este patron se ocupo de manera adecuada puesto que si el usuario quisiera crear una nueva instancia para cada servicio ya sea cambiando de pantalla, al agregar un moto, al agregar un comentario o al hacer log out, se estarian haciendo peticiones HTTP innecesarias que solo cosumen bateria y RAM esto lo soluciona el patrón singleton que crea una unica instacia a nivel global para compartir con cuaquier pantalla, siendo asi que la RAM y la bateria funcionen como deberia de ser.
+\end{notapersonal}
+
+\subsubsection{Estructura general del patrón}
+
+El patrón se implementa con tres componentes clave en Dart:
+\begin{enumerate}
+  \item Una instancia estática privada de la clase.
+  \item Un constructor privado que bloquea la creación desde afuera.
+  \item Un constructor \texttt{factory} que actúa como interceptor y devuelve siempre la misma instancia.
+\end{enumerate}
+
+\subsubsection{Código implementado: MotoService.dart (Flutter)}
+
+\begin{lstlisting}[style=dart, caption=Singleton en MotoService — garantiza una sola instancia global]
+class MotoService {
+  // 1. Instancia estatica y privada: solo existe una copia en memoria
+  static final MotoService _instance = MotoService._internal();
+
+  // 2. Constructor factory: intercepta toda llamada MotoService()
+  //    y devuelve la instancia ya existente en lugar de crear una nueva
+  factory MotoService() => _instance;
+
+  // 3. Constructor privado: impide la creacion directa con "new MotoService()"
+  MotoService._internal();
+
+  final String baseUrl =
+      "https://api-motos-jte6.onrender.com/api/motos";
+  final String reaccionesUrl =
+      "https://api-motos-jte6.onrender.com/api/reacciones";
+  final String comentariosUrl =
+      "https://api-motos-jte6.onrender.com/api/comentarios";
+
+  // Los mismos metodos son accesibles desde cualquier pantalla
+  // porque todos apuntan a la misma instancia
+  Future<List<Moto>> obtenerFeed() async { /* ... */ }
+  Future<bool> publicarMoto(...) async   { /* ... */ }
+  Future<bool> enviarReaccion(...) async { /* ... */ }
+  Future<bool> enviarComentario(...) async { /* ... */ }
+}
+\end{lstlisting}
+
+El mismo patrón se aplica al \texttt{AuthService.dart}:
+
+\begin{lstlisting}[style=dart, caption=Singleton en AuthService — una sola sesion activa en la app]
+class AuthService {
+  static final AuthService _instance = AuthService._internal();
+  factory AuthService() => _instance;
+  AuthService._internal();
+
+  final String baseUrl =
+      "https://api-motos-jte6.onrender.com/api/auth";
+
+  Future<bool> login(String correo, String password) async { /* ... */ }
+  Future<bool> register(...) async { /* ... */ }
+  Future<void> logout() async { /* ... */ }
+}
+\end{lstlisting}
+
+\subsubsection{Beneficios obtenidos}
+
+\begin{table}[H]
+  \centering
+  \caption{Beneficios del patrón Singleton en Moto Club App}
+  \begin{tabular}{>{\bfseries}p{4cm} p{9cm}}
+    \toprule
+    Beneficio & Impacto en el proyecto \\
+    \midrule
+    Ahorro de memoria       & Solo existe un cliente HTTP en toda la app \\
+    Consistencia de estado  & El token de sesión es compartido por todas las pantallas \\
+    Bajo acoplamiento       & Cualquier widget puede usar el servicio sin inyectarlo explícitamente \\
+    Fácil de mantener       & Cambiar la URL base se hace en un solo lugar \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\newpage
+
+% ─────────────────────────────────────────────────────────────────────────
+\subsection{Patrón Builder}
+% ─────────────────────────────────────────────────────────────────────────
+
+\subsubsection{Definición del patrón Builder}
+
+El patrón Builder separa la \textbf{construcción de un objeto complejo} de su representación
+final, permitiendo que el mismo proceso de construcción pueda crear distintas representaciones.
+Se usa cuando un objeto requiere muchos parámetros o cuando la lógica de inicialización es
+suficientemente compleja para que un constructor convencional resulte difícil de leer y mantener.
+
+\subsubsection{¿Por qué se usó en este proyecto?}
+
+\begin{notapersonal}
+\textbf{}
+
+Este patron sin duda es una de las bases para el proyecto pues que al construir un objeto en este caso una MOTO sin el patrón builder seria un caso pues siempre seria un caos por que se tendría que estar haciendo new MOTO ("Bajaj", "Pulsar", etc) seria dificil de mantener y mas si se tiene muchos usuarios haciendo lo mismo asi que esto lo soluciona el patrón builder y se soluciona manteniendolo legible.
+\end{notapersonal}
+
+\subsubsection{Problema sin Builder vs. solución con Builder}
+
+\textbf{Sin Builder — constructor con parámetros posicionales confusos:}
+
+\begin{lstlisting}[style=java, caption=Sin Builder: constructor frágil y difícil de leer]
+// ¿Qué significa cada parámetro? Hay que ir a la definición de la clase para saberlo
+Moto moto = new Moto("Bajaj", "Pulsar N250", 2024, 160,
+                     "https://ejemplo.com/img.jpg", usuarioObj);
+\end{lstlisting}
+
+\textbf{Con Builder — construcción explícita y autodocumentada:}
+
+\begin{lstlisting}[style=java, caption=Con Builder: cada atributo es claro por su nombre]
+Moto moto = Moto.builder()
+    .marca("Bajaj")
+    .tipo("Pulsar N250")
+    .anio(2024)
+    .velocidadMaxima(160)
+    .imagenUrl("https://ejemplo.com/img.jpg")
+    .usuario(autorObj)
+    .build();
+\end{lstlisting}
+
+\subsubsection{Código implementado: Moto.java (Spring Boot)}
+
+\begin{lstlisting}[style=java, caption=Patrón Builder implementado en la entidad Moto.java]
+@Entity
+@Table(name = "motos")
+public class Moto {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String marca;
+    private String tipo;
+    private int anio;
+    private int velocidadMaxima;
+    private String imagenUrl;
+
+    @Column(name = "fecha_publicacion")
+    private LocalDateTime fechaPublicacion = LocalDateTime.now();
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
+
+    // Constructor vacío requerido por JPA
+    public Moto() {}
+
+    // --- PATRÓN BUILDER ---
+    // Punto de entrada: se llama como Moto.builder()
+    public static MotoBuilder builder() {
+        return new MotoBuilder();
+    }
+
+    // Clase anidada que construye el objeto paso a paso
+    public static class MotoBuilder {
+        private Moto moto = new Moto();
+
+        public MotoBuilder marca(String m)  { moto.setMarca(m); return this; }
+        public MotoBuilder tipo(String t)   { moto.setTipo(t);  return this; }
+        public MotoBuilder anio(int a)      { moto.setAnio(a);  return this; }
+        public MotoBuilder velocidadMaxima(int v) {
+            moto.setVelocidadMaxima(v); return this;
+        }
+        public MotoBuilder imagenUrl(String u) {
+            moto.setImagenUrl(u); return this;
+        }
+        public MotoBuilder usuario(Usuario u) {
+            moto.setUsuario(u); return this;
+        }
+
+        // Método final: ensambla y devuelve el objeto completamente construido
+        public Moto build() { return moto; }
+    }
+
+    // Getters y Setters
+    public Long getId()               { return id; }
+    public String getMarca()          { return marca; }
+    public void setMarca(String m)    { this.marca = m; }
+    public String getTipo()           { return tipo; }
+    public void setTipo(String t)     { this.tipo = t; }
+    public int getAnio()              { return anio; }
+    public void setAnio(int a)        { this.anio = a; }
+    public int getVelocidadMaxima()   { return velocidadMaxima; }
+    public void setVelocidadMaxima(int v) { this.velocidadMaxima = v; }
+    public String getImagenUrl()      { return imagenUrl; }
+    public void setImagenUrl(String u){ this.imagenUrl = u; }
+    public LocalDateTime getFechaPublicacion() { return fechaPublicacion; }
+    public Usuario getUsuario()       { return usuario; }
+    public void setUsuario(Usuario u) { this.usuario = u; }
+}
+\end{lstlisting}
+
+\subsubsection{Uso del Builder en la Fachada}
+
+El Builder se invoca dentro del \texttt{MotoClubFacade} cada vez que un usuario publica
+una nueva moto, asegurando que el objeto esté completamente inicializado antes de persistirlo:
+
+\begin{lstlisting}[style=java, caption=Uso del Builder dentro de MotoClubFacade.java]
+public Moto publicarMoto(Long usuarioId, String marca, String tipo,
+                         Integer anio, Integer velocidadMaxima,
+                         String imagenUrl) {
+
+    Usuario autor = usuarioRepository.findById(usuarioId)
+        .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+    // Se construye la moto paso a paso con el patrón Builder
+    Moto nuevaMoto = Moto.builder()
+        .marca(marca)
+        .tipo(tipo)
+        .anio(anio)
+        .velocidadMaxima(velocidadMaxima)
+        .imagenUrl(imagenUrl)
+        .usuario(autor)
+        .build();
+
+    return motoRepository.save(nuevaMoto);
+}
+\end{lstlisting}
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════
+\section{Patrones Estructurales}
+% ══════════════════════════════════════════════════════════════════════════
+
+Los patrones estructurales tratan sobre la \textbf{composición de clases y objetos}. Facilitan
+el diseño al asegurar que si una parte del sistema cambia, el impacto en el resto sea mínimo.
+Ayudan a cumplir principios como el de inversión de dependencias y responsabilidad única.
+
+% ─────────────────────────────────────────────────────────────────────────
+\subsection{Patrón Facade (Fachada)}
+% ─────────────────────────────────────────────────────────────────────────
+
+\subsubsection{Definición del patrón Facade}
+
+El patrón Facade proporciona una \textbf{interfaz simplificada} para un subsistema complejo
+de clases, librerías o frameworks. Su objetivo es ocultar la complejidad interna y reducir
+el acoplamiento entre el cliente y los múltiples componentes con los que de otro modo tendría
+que interactuar directamente.
+
+La analogía clásica es la de un cajero automático: el usuario solo presiona botones, sin saber
+que detrás hay validación de saldo, comunicación con el banco central y actualización de registros
+contables. Toda esa complejidad está detrás de la fachada.
+
+\subsubsection{¿Por qué se usó en este proyecto?}
+
+\begin{notapersonal}
+\textbf{}
+
+Este patron fue otra de las bases en el proyecto y se utilizo mas que nada por que una sola clase coordina a las demas, tenemos que nuestra clase MotoController coordina, MotoRepository,MotoReaccionRepository y ComentarioRepository si algun dia se decide cambiar la lógica de por ejemplo no borrar los comentarios sino solo archivarlos, tendrias que modificar el controlador pero con el patrón facade el controlador llama a un método de la fachada y la logica se mantendria intacta 
+\end{notapersonal}
+
+\subsubsection{Diagrama conceptual del patrón Facade en el proyecto}
+
+\begin{center}
+\small
+\begin{tabular}{ccc}
+  & \textbf{Cliente (Flutter)} & \\
+  & $\downarrow$ & \\
+  & \textbf{MotoController (Facade)} & \\
+  $\swarrow$ & $\downarrow$ & $\searrow$ \\
+  \textbf{MotoRepo} & \textbf{ComentarioRepo} & \textbf{ReaccionRepo} \\
+\end{tabular}
+\end{center}
+
+\subsubsection{Problema sin Facade vs. solución con Facade}
+
+\textbf{Sin Facade — controlador acoplado a múltiples repositorios:}
+
+\begin{lstlisting}[style=java, caption=Sin Facade: el controlador conoce y coordina todo]
+@RestController
+public class MotoController {
+    // Acoplado directamente a 3 repositorios
+    @Autowired private MotoRepository motoRepo;
+    @Autowired private ComentarioRepository comentarioRepo;
+    @Autowired private MotoReaccionRepository reaccionRepo;
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> eliminar(@PathVariable Long id) {
+        // Logica duplicada en el controlador — difícil de mantener
+        reaccionRepo.deleteAll(
+            reaccionRepo.findAll().stream()
+                .filter(r -> r.getMoto().getId().equals(id)).toList());
+        comentarioRepo.deleteAll(
+            comentarioRepo.findByMotoIdOrderByFechaDesc(id));
+        motoRepo.deleteById(id);
+        return ResponseEntity.ok("Eliminado");
+    }
+}
+\end{lstlisting}
+
+\textbf{Con Facade — controlador delgado, lógica centralizada:}
+
+\begin{lstlisting}[style=java, caption=Con Facade: el controlador solo delega]
+@RestController
+@RequestMapping("/api/motos")
+@CrossOrigin(origins = "*")
+public class MotoController {
+    // UNA sola dependencia en lugar de tres
+    @Autowired private MotoClubFacade motoClubFacade;
+
+    @DeleteMapping("/{id}")
+    @Transactional
+    public ResponseEntity<?> eliminarMoto(@PathVariable Long id) {
+        // El controlador no sabe como se elimina: solo delega
+        try {
+            motoClubFacade.eliminarMotoConCascada(id);
+            return ResponseEntity.ok(
+                Map.of("mensaje", "Moto eliminada exitosamente"));
+        } catch (Exception e) {
+            return ResponseEntity.badRequest()
+                .body(Map.of("error", e.getMessage()));
+        }
+    }
+}
+\end{lstlisting}
+
+\subsubsection{Código implementado: MotoClubFacade.java}
+
+\begin{lstlisting}[style=java, caption=La Fachada coordina internamente los tres repositorios]
+@Service
+public class MotoClubFacade {
+
+    // La fachada conoce los subsistemas — los controladores no
+    @Autowired private UsuarioRepository usuarioRepository;
+    @Autowired private MotoRepository motoRepository;
+    @Autowired private MotoReaccionRepository motoReaccionRepository;
+    @Autowired private ComentarioRepository comentarioRepository;
+
+    // Operación 1: registrar usuario (valida duplicados y construye con Builder)
+    public AuthResponse registrarUsuario(String username,
+                                         String correo,
+                                         String password) {
+        if (usuarioRepository.existsByCorreo(correo))
+            throw new RuntimeException("El correo ya está registrado");
+
+        Usuario nuevo = Usuario.builder()
+            .username(username)
+            .correo(correo)
+            .password(password)
+            .build();
+        Usuario guardado = usuarioRepository.save(nuevo);
+        return new AuthResponse(
+            "Bearer " + UUID.randomUUID(), guardado.getUsername(),
+            guardado.getId());
+    }
+
+    // Operación 2: publicar moto (usa el patrón Builder internamente)
+    public Moto publicarMoto(Long usuarioId, String marca, String tipo,
+                              Integer anio, Integer velMax,
+                              String imagenUrl) {
+        Usuario autor = usuarioRepository.findById(usuarioId)
+            .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+        return motoRepository.save(
+            Moto.builder()
+                .marca(marca).tipo(tipo).anio(anio)
+                .velocidadMaxima(velMax).imagenUrl(imagenUrl)
+                .usuario(autor).build());
+    }
+
+    // Operación 3: eliminar moto con todas sus dependencias (cascada manual)
+    @Transactional
+    public void eliminarMotoConCascada(Long motoId) {
+        motoReaccionRepository.deleteAll(
+            motoReaccionRepository.findAll().stream()
+                .filter(mr -> mr.getMoto().getId().equals(motoId))
+                .toList());
+        comentarioRepository.deleteAll(
+            comentarioRepository.findByMotoIdOrderByFechaDesc(motoId));
+        motoRepository.deleteById(motoId);
+    }
+}
+\end{lstlisting}
+
+\subsubsection{Beneficios obtenidos del patrón Facade}
+
+\begin{table}[H]
+  \centering
+  \caption{Beneficios del patrón Facade en Moto Club App}
+  \begin{tabular}{>{\bfseries}p{4.5cm} p{8.5cm}}
+    \toprule
+    Beneficio & Impacto en el proyecto \\
+    \midrule
+    Bajo acoplamiento      & Los controladores no dependen directamente de los repositorios \\
+    Único punto de cambio  & Si cambia la lógica de eliminación, solo se modifica la Fachada \\
+    Código limpio          & Cada controlador tiene menos de 30 líneas de código \\
+    Lógica centralizada    & La coordinación de operaciones vive en un solo lugar \\
+    Testeable              & Se puede hacer mock de la Fachada sin levantar repositorios \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\newpage
+
+% ─────────────────────────────────────────────────────────────────────────
+\subsection{Patrón Proxy}
+% ─────────────────────────────────────────────────────────────────────────
+
+\subsubsection{Definición del patrón Proxy}
+
+El patrón Proxy proporciona un objeto \textbf{sustituto o intermediario} para controlar el
+acceso a otro objeto. El proxy intercepta las llamadas al objeto real, lo que le permite
+ejecutar tareas previas o posteriores a la petición: validaciones, cachés, logs o control
+de acceso.
+
+En este proyecto se implementó específicamente un \textbf{Protection Proxy}: su misión es
+decidir si una petición tiene los permisos necesarios para llegar al servidor y a la base de datos.
+
+\subsubsection{¿Por qué se usó en este proyecto?}
+
+\begin{notapersonal}
+\textbf{}
+
+Este patrón fue clave pues si este no se hubiera implementado la app seria un caos pues cualquier persona podria hacer una peticion a mi API y podria publicar, comentar, borrar post's, todo esto sin haber iniciado sesión, el patrón proxy resuelve esto pues intercepta cada peticion y este no trae un token válido con el encabezado Authorization el proxy lo bloquea inmediatamente y ahi mismo le da un error 401 y el servidor ni si quiera sabra que existió esa peticíon todo esto para mantener intregos los datos de los usuarios.
+\end{notapersonal}
+
+\subsubsection{Diagrama de flujo del Proxy}
+
+\begin{center}
+\small
+\begin{tabular}{ccc}
+\textbf{Flutter (cliente)} & $\longrightarrow$ & \textbf{JwtAuthFilter (Proxy)} \\
+  & & $\downarrow$ \\
+  & \textbf{¿Tiene Bearer token?} & \\
+  $\swarrow$\quad\quad & & \quad\quad$\searrow$ \\
+\textbf{NO → 401 bloqueado} & & \textbf{SÍ → pasa al controlador} \\
+\end{tabular}
+\end{center}
+
+\subsubsection{Código implementado: JwtAuthFilter.java}
+
+\begin{lstlisting}[style=java, caption=Proxy de autenticación que intercepta peticiones HTTP]
+@Component
+@Order(1)
+public class JwtAuthFilter implements Filter {
+
+    // ─── PATRÓN ESTRUCTURAL: PROXY ───────────────────────────────────
+    // Actúa como intermediario controlando el acceso a los endpoints
+    // ─────────────────────────────────────────────────────────────────
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response,
+                         FilterChain chain)
+            throws IOException, ServletException {
+
+        HttpServletRequest  req  = (HttpServletRequest)  request;
+        HttpServletResponse res  = (HttpServletResponse) response;
+        String path = req.getRequestURI();
+
+        // El Proxy deja pasar las rutas públicas (login y registro)
+        if (req.getMethod().equals("OPTIONS")
+                || path.startsWith("/api/auth")
+                || path.startsWith("/api/public")) {
+            chain.doFilter(request, response);
+            return;
+        }
+
+        // Para todas las demás rutas, el Proxy exige autenticación
+        String authHeader = req.getHeader("Authorization");
+
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+            // Acceso denegado: el objeto real nunca se ejecuta
+            res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            res.setContentType("application/json");
+            res.getWriter().write(
+                "{\"error\": \"Proxy bloqueó la petición: token ausente.\"}");
+            return;
+        }
+
+        // Si el token está presente, el Proxy permite continuar
+        chain.doFilter(request, response);
+    }
+}
+\end{lstlisting}
+
+\subsubsection{Proxy en el lado del cliente (Flutter)}
+
+El patrón Proxy también se aplica en Flutter para proteger al servidor de peticiones innecesarias.
+Antes de enviar cualquier petición que requiera autenticación, el servicio verifica que el token
+exista en la memoria del dispositivo:
+
+\begin{lstlisting}[style=dart, caption=Proxy de validación local en Flutter antes de enviar la petición]
+Future<bool> enviarReaccion(int motoId, String tipoReaccion) async {
+    final prefs = await SharedPreferences.getInstance();
+    final token = prefs.getString('token') ?? '';
+
+    // Proxy local: si no hay token, no se hace la petición al servidor
+    if (token.isEmpty) return false;
+
+    final response = await http.post(
+        Uri.parse('$reaccionesUrl/create'),
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': token,   // El token viaja en el encabezado
+        },
+        body: jsonEncode({
+            'motoId': motoId,
+            'tipoReaccion': tipoReaccion
+        }),
+    );
+    return response.statusCode == 200;
+}
+\end{lstlisting}
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════
+\section{Patrones Arquitecturales}
+% ══════════════════════════════════════════════════════════════════════════
+
+Además de los patrones GoF (Gang of Four), el proyecto hace uso de dos patrones de arquitectura
+ampliamente adoptados en el desarrollo de software empresarial.
+
+% ─────────────────────────────────────────────────────────────────────────
+\subsection{Patrón Repository}
+% ─────────────────────────────────────────────────────────────────────────
+
+\subsubsection{Definición}
+
+El patrón Repository actúa como una colección de objetos en memoria. En lugar de escribir
+SQL directamente en la lógica de negocio, se define una interfaz que describe qué operaciones
+se pueden realizar sobre cada entidad. Spring Data JPA genera automáticamente la implementación
+a partir del nombre de los métodos, sin necesidad de escribir consultas SQL manuales.
+
+\subsubsection{Repositorios implementados}
+
+\begin{lstlisting}[style=java, caption=MotoRepository — acceso a datos de motos sin SQL explícito]
+@Repository
+public interface MotoRepository extends JpaRepository<Moto, Long> {
+    // Spring genera: SELECT * FROM motos ORDER BY fecha_publicacion DESC
+    List<Moto> findAllByOrderByFechaPublicacionDesc();
+
+    // Spring genera: SELECT * FROM motos WHERE usuario_id = ?
+    List<Moto> findByUsuarioIdOrderByFechaPublicacionDesc(Long usuarioId);
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=java, caption=ComentarioRepository — búsqueda de comentarios por publicación]
+@Repository
+public interface ComentarioRepository extends JpaRepository<Comentario, Long> {
+    // SELECT * FROM comentarios WHERE moto_id = ? ORDER BY fecha DESC
+    List<Comentario> findByMotoIdOrderByFechaDesc(Long motoId);
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=java, caption=MotoReaccionRepository — validación de reacciones únicas]
+@Repository
+public interface MotoReaccionRepository
+        extends JpaRepository<MotoReaccion, Long> {
+
+    // Cuenta reacciones totales (para el contador en la app)
+    long countByMotoId(Long motoId);
+
+    // Evita que un usuario reaccione más de una vez a la misma moto
+    boolean existsByUsuarioIdAndMotoId(Long usuarioId, Long motoId);
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=java, caption=UsuarioRepository — operaciones de autenticación]
+@Repository
+public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
+    Optional<Usuario> findByUsername(String username);
+    Optional<Usuario> findByCorreo(String correo);
+    Boolean existsByUsername(String username);
+    Boolean existsByCorreo(String correo);
+}
+\end{lstlisting}
+
+% ─────────────────────────────────────────────────────────────────────────
+\subsection{Patrón MVC (Modelo-Vista-Controlador)}
+% ─────────────────────────────────────────────────────────────────────────
+
+El patrón MVC divide el sistema en tres capas: el \textbf{Modelo} maneja los datos, la
+\textbf{Vista} presenta la interfaz al usuario, y el \textbf{Controlador} recibe las peticiones
+y coordina la interacción entre las otras dos capas.
+
+En Moto Club App, MVC se aplica en dos niveles simultáneos:
+
+\begin{itemize}
+  \item \textbf{Backend (Spring Boot):} Las entidades JPA (\texttt{Moto}, \texttt{Usuario},
+    \texttt{Comentario}) son el Modelo; los \texttt{@RestController} son los Controladores;
+    el JSON que retorna la API es la representación de la Vista.
+
+  \item \textbf{Frontend (Flutter):} Las clases \texttt{Moto.dart} y \texttt{Comentario.dart}
+    son el Modelo; los widgets de Flutter son la Vista; los \texttt{Service} son los
+    Controladores que consumen la API.
+\end{itemize}
+
+Esta separación permite que el backend y el frontend evolucionen de forma completamente
+independiente, comunicándose únicamente a través de la API REST desplegada en Render.
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════
+\section{Modelos y Entidades JPA}
+% ══════════════════════════════════════════════════════════════════════════
+
+Las entidades son clases Java anotadas con \texttt{@Entity} que Hibernate mapea automáticamente
+a tablas de PostgreSQL. Al usar \texttt{ddl-auto=update}, las tablas se crean o modifican
+automáticamente al arrancar el servidor.
+
+\subsection{Entidades implementadas}
+
+El sistema cuenta con cinco entidades principales:
+
+\begin{table}[H]
+  \centering
+  \caption{Entidades del dominio y sus tablas en PostgreSQL}
+  \begin{tabular}{>{\bfseries}p{3.5cm} p{4cm} p{5.5cm}}
+    \toprule
+    Entidad & Tabla & Atributos principales \\
+    \midrule
+    Usuario      & \texttt{usuarios}       & id, username, correo, password \\
+    Moto         & \texttt{motos}          & id, marca, tipo, año, velocidadMaxima, imagenUrl, usuario\_id \\
+    Comentario   & \texttt{comentarios}    & id, texto, fecha, usuario\_id, moto\_id \\
+    Reaccion     & \texttt{reacciones}     & id, descripcion (ENUM) \\
+    MotoReaccion & \texttt{moto\_reacciones} & id, usuario\_id, moto\_id, reaccion\_id \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+El sistema soporta cinco tipos de reacción definidos como enumeración:
+\texttt{REACTION\_LIKE}, \texttt{REACTION\_LOVE}, \texttt{REACTION\_HATE},
+\texttt{REACTION\_SAD} y \texttt{REACTION\_ANGRY}.
+
+La tabla \texttt{moto\_reacciones} tiene una restricción de unicidad sobre
+\texttt{(usuario\_id, moto\_id)}, lo que garantiza que cada usuario solo pueda reaccionar
+una vez a cada publicación, sin importar cuántas veces lo intente.
+
+% ══════════════════════════════════════════════════════════════════════════
+\section{Endpoints de la API REST}
+% ══════════════════════════════════════════════════════════════════════════
+
+\begin{table}[H]
+  \centering
+  \caption{Endpoints completos de la API REST desplegada en Render}
+  \begin{tabular}{>{\bfseries}p{1.2cm} p{6.5cm} p{5cm}}
+    \toprule
+    Método & Ruta & Descripción \\
+    \midrule
+    \multicolumn{3}{l}{\textit{Autenticación}} \\
+    POST & \texttt{/api/auth/register} & Registrar nuevo usuario \\
+    POST & \texttt{/api/auth/login}    & Iniciar sesión y obtener token \\
+    \midrule
+    \multicolumn{3}{l}{\textit{Motos (publicaciones)}} \\
+    GET    & \texttt{/api/motos}       & Obtener todas las publicaciones (feed) \\
+    POST   & \texttt{/api/motos}       & Crear nueva publicación \\
+    DELETE & \texttt{/api/motos/\{id\}} & Eliminar publicación propia \\
+    \midrule
+    \multicolumn{3}{l}{\textit{Reacciones}} \\
+    POST & \texttt{/api/reacciones/create}         & Agregar reacción a una moto \\
+    GET  & \texttt{/api/reacciones/count/\{motoId\}} & Obtener contador de reacciones \\
+    \midrule
+    \multicolumn{3}{l}{\textit{Comentarios}} \\
+    GET  & \texttt{/api/comentarios/moto/\{motoId\}} & Listar comentarios de una moto \\
+    POST & \texttt{/api/comentarios/create}           & Publicar nuevo comentario \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ══════════════════════════════════════════════════════════════════════════
+\section{Arquitectura y Despliegue}
+% ══════════════════════════════════════════════════════════════════════════
+
+El despliegue se realizó mediante Docker Hub y Render, siguiendo el flujo estándar de
+integración continua.
+
+\subsection{Flujo de despliegue}
+
+\begin{enumerate}
+  \item Se genera el JAR ejecutable del backend con Maven:
+    \begin{lstlisting}[style=propiedades]
+./mvnw clean package -DskipTests
+    \end{lstlisting}
+
+  \item Se construye la imagen Docker del backend y se sube a Docker Hub:
+    \begin{lstlisting}[style=propiedades]
+docker build -t panchitodevv/api-motos:latest .
+docker push panchitodevv/api-motos:latest
+    \end{lstlisting}
+
+  \item Se compila la versión Web de Flutter y se empaqueta en una imagen Nginx:
+    \begin{lstlisting}[style=propiedades]
+flutter build web
+docker build -t panchitodevv/motos-web:latest .
+docker push panchitodevv/motos-web:latest
+    \end{lstlisting}
+
+  \item Se genera el APK para Android:
+    \begin{lstlisting}[style=propiedades]
+flutter build apk --release
+    \end{lstlisting}
+
+  \item Render descarga las imágenes de Docker Hub y las despliega automáticamente.
+\end{enumerate}
+
+\subsection{Diagrama de arquitectura general}
+
+\begin{center}
+\small
+\begin{tabular}{ccc}
+  \textbf{Flutter (Vista)} & & \\
+  Web — APK Android & & \\
+  $\downarrow$ & & \\
+  \textbf{Spring Boot (Controladores + Facade)} & & \\
+  API REST — \texttt{api-motos-jte6.onrender.com} & & \\
+  $\downarrow$ & & \\
+  \textbf{PostgreSQL / Aiven (Modelo)} & & \\
+  Tablas: usuarios, motos, reacciones, comentarios & & \\
+\end{tabular}
+\end{center}
+
+\subsection{Variables de entorno en Render}
+
+Para que la API conecte con la base de datos de Aiven desde la nube, se configuraron las
+siguientes variables de entorno directamente en el dashboard de Render:
+
+\begin{lstlisting}[style=propiedades]
+DATABASE_URL  = jdbc:postgresql://principios-principios.g.aivencloud.com:26552/motosdbb
+DB_USER       = avnadmin
+DB_PASSWORD   = [valor en producción]
+\end{lstlisting}
+
+\newpage
+
+% ══════════════════════════════════════════════════════════════════════════
+\section{Conclusiones}
+% ══════════════════════════════════════════════════════════════════════════
+
+A través del desarrollo de Moto Club App se demostró que el dominio de los patrones de diseño
+no solo mejora la calidad técnica del software, sino que también acelera el desarrollo y
+facilita el trabajo en equipo.
+
+El patrón \textbf{Singleton} garantizó que los servicios de conexión HTTP en Flutter no
+desperdicien recursos del dispositivo, manteniendo una única instancia de cada servicio
+activa durante toda la sesión del usuario.
+
+El patrón \textbf{Builder} transformó la construcción de objetos complejos como \texttt{Moto}
+en un proceso legible y autodocumentado, eliminando la posibilidad de confundir el orden de
+los parámetros en el constructor.
+
+El patrón \textbf{Facade} fue el aporte estructural más importante del backend. Al centralizar
+la coordinación entre múltiples repositorios en la clase \texttt{MotoClubFacade}, los
+controladores REST quedaron con una sola dependencia y menos de 30 líneas de código cada uno,
+haciendo el sistema fácil de mantener y extender.
+
+El patrón \textbf{Proxy} añadió una capa de seguridad que protege los recursos del servidor
+en Render. Toda petición que no lleve un token Bearer válido es bloqueada antes de llegar a
+la lógica de negocio, evitando accesos no autorizados y peticiones inútiles.
+
+Finalmente, los patrones \textbf{Repository} y \textbf{MVC} proveyeron la estructura base
+que permite que la interfaz de usuario y el backend evolucionen de forma completamente
+independiente, comunicándose únicamente a través de la API REST.
+
+Moto Club App demuestra que las buenas prácticas de ingeniería de software no son exclusivas
+de grandes empresas: pueden y deben aplicarse desde los primeros proyectos académicos como
+fundamento para una carrera profesional sólida.
+
+\end{document}
